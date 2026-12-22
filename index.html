@@ -1,0 +1,88 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mixmap"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Mixmap</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1214;--card:#1a1f22;--card2:#23292d;--ink:#f2f4f3;--dim:#8f999c;--line:#ffffff12;--a:#6ee7a0;--b:#ffbd7a;--bad:#ff7b72}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(70% 300px at 0 0,#6ee7a024,transparent),radial-gradient(70% 300px at 100% 0,#ffbd7a1c,transparent),var(--bg);background-repeat:no-repeat;background-color:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 18px calc(108px + env(safe-area-inset-bottom))}
+main{max-width:600px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin:26px 0 18px}h1{margin:0;font-size:38px;font-weight:600;letter-spacing:-.035em}header img{width:48px;height:48px;border-radius:50%;border:1px solid var(--line)}small,p{color:var(--dim);font-size:13px}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:13px 18px;width:100%}textarea{border-radius:20px}button{width:auto;font-weight:600}button:active{transform:scale(.97)}:focus-visible{outline:2px solid var(--a)}
+.stats{display:flex;gap:10px;margin:0 0 12px}.stats div{flex:1;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:14px 16px}.stats b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stats .x b{color:var(--bad)}
+#add{width:100%;background:var(--ink);color:var(--bg);border:0;padding:16px;margin-bottom:12px}.row{display:flex;gap:8px;margin:10px 0}
+.mix{background:linear-gradient(160deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:28px;padding:8px 16px;margin:14px 0}.mix.fail{border:1.5px solid var(--bad);background:#2a1a1b}.note{font-weight:600;margin:8px 0 0}.fail .note{color:var(--bad)}
+.t{display:flex;width:100%;gap:14px;align-items:center;text-align:left;border:0;background:none;padding:10px 0;border-radius:0}.t+.t{border-top:1px solid var(--line)}.t span{flex:1;min-width:0}.t small{display:block;font-weight:400}
+.art{width:54px;height:54px;flex:none;border-radius:50%;background:var(--card2) center/cover;border:2px solid var(--a)}.t+.t .art{border-color:var(--b)}.t em{font-style:normal;text-align:center;font-variant-numeric:tabular-nums}.t em b{display:block;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px}
+.foot{display:flex;gap:8px;padding:6px 0 8px}.foot>*{font-size:13px;font-weight:600;color:var(--ink);background:#ffffff0d;border:0;border-radius:999px;padding:9px 14px;text-decoration:none}
+nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#060809;border-radius:32px 32px 0 0}nav button{display:flex;gap:8px;align-items:center;background:none;border:0;color:var(--dim)}nav [aria-pressed=true]{background:#f2f4f3;color:#0f1214}
+dialog{width:94%;max-width:560px;border:1px solid var(--line);border-radius:30px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000b}dialog input,textarea{margin:4px 0}
+#wake{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:2;background:var(--a);color:#082012;border-radius:22px;padding:14px 18px;font-weight:600;margin-bottom:10px}
+body.lib .man{display:none}[hidden]{display:none!important}
+header{justify-content:flex-start!important;gap:12px}h1{font-size:30px!important;font-weight:800!important;line-height:.9}h1 span{display:block;font-size:17px;font-weight:500;letter-spacing:0}.stats{gap:6px!important}.stats>*{flex:1 1 0;min-width:0;width:auto;text-align:left;padding:12px 8px!important;background:var(--card);border:1px solid var(--line);border-radius:20px!important;color:var(--ink)}.stats b{display:block;font-size:26px!important}.stats small{font-size:11px;font-weight:500;white-space:nowrap}.stats [aria-pressed=true]{border-color:var(--a);background:var(--card2)}.foot .mk[aria-pressed=true]{background:var(--a);color:#082012}</style></head><body><main>
+<header aria-label="Mixmap"><svg width="62" height="44" viewBox="0 0 62 44" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M5 11C27 11 35 33 57 33" stroke="#f4f5f4"/><path d="M5 33C27 33 35 11 57 11" stroke="#6ee7a0"/></svg><h1><span>mix</span>MAP</h1></header>
+<nav><button id="tabm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>Beheren</button><button id="tabl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg>Bibliotheek</button></nav>
+<div class="stats"><div><b id="n"></b><small>Transitions</small></div><div><b id="ok"></b><small>Herkend</small></div><button class="x" id="qbad"><b id="bad"></b><small>Niet herkend</small></button><button id="qmark"><b id="mk"></b><small>Gemarkeerd</small></button></div>
+<button id="add" class="man">Link invoegen</button><div id="wake" role="status" hidden></div><p id="status" role="status"></p>
+<input id="q" type="search" placeholder="Zoek op titel, artiest of BPM (120-128)">
+<div class="row"><select id="sort"><option value="new">Nieuwste eerst</option><option value="a">Op beginliedje</option><option value="b">Op eindliedje</option><option value="bpm">Op begin-BPM</option><option value="fail">Alleen niet herkend</option></select><button id="retry" class="man">Opnieuw</button></div>
+<div id="list"></div>
+<div class="man"><p>Render-server</p><input id="server" type="url" placeholder="https://….onrender.com"><div class="row"><button id="exp">Bewaar kopie</button><input id="file" type="file" accept=".json"></div></div>
+<p>Versie 12</p>
+<dialog id="imp"><b>Link invoegen</b><textarea id="links" rows="5" placeholder="Plak één of meer TikTok-links"></textarea><div class="row"><button id="go">Importeren</button><button id="close">Sluiten</button></div></dialog>
+<dialog id="ed"><form method="dialog"><b>Aanpassen</b><p>Beginliedje</p><input name="at" placeholder="Titel"><input name="aa" placeholder="Artiest"><input name="ab" inputmode="numeric" placeholder="BPM"><p>Eindliedje</p><input name="bt" placeholder="Titel"><input name="ba" placeholder="Artiest"><input name="bb" inputmode="numeric" placeholder="BPM"><div class="row"><button value="save">Opslaan</button><button value="del">Verwijder</button><button value="">Annuleer</button></div></form></dialog>
+</main><script>
+const $=s=>document.querySelector(s),F=$('#ed form');
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){$('#status').textContent='Opslaan mislukt.'}};
+let data=[],server=get('server'),busy=false,cur,timer;try{data=JSON.parse(get('mixmap'))||[]}catch(e){}
+const save=()=>put('mixmap',JSON.stringify(data));
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const blank=()=>({t:'',a:'',bpm:''}),failed=m=>!m.a.t||!m.b.t,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function jsonp(url){return new Promise((ok,no)=>{const n='cb'+Math.random().toString(36).slice(2),s=document.createElement('script');const done=()=>{clearTimeout(t);window[n]=()=>{};s.remove()},t=setTimeout(()=>{done();no()},8000);window[n]=d=>{done();ok(d)};s.onerror=()=>{done();no()};s.src=url+(url.includes('?')?'&':'?')+'output=jsonp&callback='+n;document.head.append(s)})}
+async function details(s){const clean=x=>x.replace(/\(.*?\)|\[.*?\]/g,'').trim();
+try{const h=(await jsonp('https://api.deezer.com/search?limit=1&q='+encodeURIComponent(clean(s.t)+' '+s.a.split(/[,&]/)[0]))).data[0];
+if(!h||!norm(s.t).includes(norm(h.title_short)))return{...s,bpm:s.bpm||''};
+const d=s.bpm?{}:await jsonp('https://api.deezer.com/track/'+h.id);return{...s,bpm:s.bpm||(d.bpm?Math.round(d.bpm):''),img:h.album.cover_medium}}catch(e){return{...s,bpm:s.bpm||''}}}
+function wait(text){clearInterval(timer);const w=$('#wake'),t0=Date.now();w.hidden=!text;if(!text)return;const tick=()=>w.textContent=`${text} ${Math.round((Date.now()-t0)/1000)} s`;tick();timer=setInterval(tick,1000)}
+async function call(path,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await(await fetch(server+path,{signal:c.signal})).json()}finally{clearTimeout(t)}}
+async function wake(){wait('Server start op, even wachten…');for(let i=0;i<24;i++){try{if((await call('/health',8000)).ok)return true}catch(e){}await sleep(3000)}return false}
+async function start(m){m.pending=true;m.err='';try{await call('/start?url='+encodeURIComponent(m.url),20000)}catch(e){}}
+async function apply(m,j){if(!j.songs)m.err=j.error||'Onverwacht antwoord';else{if(j.songs[0])m.a=await details(j.songs[0]);if(j.songs.length>1)m.b=await details(j.songs.at(-1));m.err=failed(m)?`${j.songs.length} van 2 liedjes herkend`:''}delete m.pending}
+// de server werkt zelf door; de app haalt alleen de uitkomsten op, ook na wegklikken
+async function run(list){if(!list.length&&!data.some(m=>m.pending))return;if(!server){$('#status').textContent='Vul eerst onderaan het adres van je Render-server in.';return}
+for(const m of list){m.pending=true;m.err='';m.fresh=true}save();render();if(busy)return;busy=true;const t0=Date.now(),tries=new Map();
+try{if(!await wake()){$('#status').textContent='Server niet bereikbaar. Open de app later opnieuw.';return}
+let done=0;while(data.some(m=>m.pending)){const open=data.filter(m=>m.pending);
+for(const m of open.filter(m=>m.fresh)){delete m.fresh;await start(m)}
+$('#wake').hidden=false;clearInterval(timer);$('#wake').textContent=`${done} klaar, ${open.length} bezig · ${Math.round((Date.now()-t0)/1000)} s. Je mag de app even verlaten.`;
+for(const m of open){let j;try{j=await call('/result?url='+encodeURIComponent(m.url),15000)}catch(e){break}
+if(j.done){await apply(m,j);done++;save();render()}
+else if(j.unknown){const n=(tries.get(m)||0)+1;tries.set(m,n);if(n>3){delete m.pending;m.err='Server is steeds herstart';save();render()}else await start(m)}}
+await sleep(3000)}
+$('#status').textContent=`Klaar: ${done} verwerkt, ${data.filter(failed).length} niet volledig herkend.`}finally{busy=false;wait('')}}
+let top_='';for(const[id,k]of[['#qbad','bad'],['#qmark','mark']])$(id).onclick=()=>{top_=top_===k?'':k;render();if(top_)$('#list').scrollIntoView({behavior:'smooth'})};
+let syncing=false;
+async function sync(){if(!server||syncing)return;syncing=true;try{const{urls}=await call('/inbox',90000),fresh=[];for(const u of urls){if(!data.some(m=>m.url===u)){const m={url:u,a:blank(),b:blank()};data.unshift(m);fresh.push(m)}}save();render();for(const u of urls)await call('/ack?url='+encodeURIComponent(u),15000);if(fresh.length)await run(fresh)}catch(e){}finally{syncing=false}}
+function render(){const q=$('#q').value.trim(),s=$('#sort').value,r=q.match(/^(\d{2,3})(?:\s*-\s*(\d{2,3}))?$/);
+let v=data.filter(m=>!q||(r?[m.a.bpm,m.b.bpm].some(x=>x>=+r[1]&&x<=+(r[2]||r[1])):norm([m.a.t,m.a.a,m.b.t,m.b.a].join(' ')).includes(norm(q))));
+if(s==='a'||s==='b')v.sort((x,y)=>(x[s].t||'~').localeCompare(y[s].t||'~'));if(s==='bpm')v.sort((x,y)=>(x.a.bpm||999)-(y.a.bpm||999));if(s==='fail')v=v.filter(failed);
+if(top_){const f=top_==='bad'?failed:m=>m.mark;v=[...v.filter(f),...v.filter(m=>!f(m))]}
+$('#mk').textContent=data.filter(m=>m.mark).length;$('#qbad').setAttribute('aria-pressed',top_==='bad');$('#qmark').setAttribute('aria-pressed',top_==='mark');
+const bad=data.filter(failed).length;$('#n').textContent=data.length;$('#ok').textContent=data.length-bad;$('#bad').textContent=bad;
+const tr=(t,label)=>`<button class="t" data-q="${esc(t.t)}"><i class="art" style="${/^https:\/\/[\w.\/-]+$/.test(t.img)?`background-image:url(${t.img})`:''}"></i><span><small>${label}</small><b>${esc(t.t)||'Onbekend nummer'}</b><small>${esc(t.a)}</small></span><em>${t.bpm?`<b>${t.est?'±':''}${esc(t.bpm)}</b><small>BPM${t.key?' · '+esc(t.key):''}</small>`:''}</em></button>`;
+$('#list').innerHTML=v.map(m=>`<article class="mix${failed(m)&&!m.pending?' fail':''}" data-i="${data.indexOf(m)}">${m.pending?'<p class="note">Bezig met analyseren…</p>':failed(m)?`<p class="note">Niet herkend${m.err?': '+esc(m.err):''}</p>`:''}${tr(m.a,'Van')}${tr(m.b,'Naar')}<div class="foot">${/^https?:/.test(m.url)?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Bekijk op TikTok</a>`:''}<button class="mk" aria-pressed="${!!m.mark}">${m.mark?'★ Gemarkeerd':'☆ Markeer'}</button><button class="e man">Aanpassen</button></div></article>`).join('')||`<p>${data.length?'Niets gevonden.':'Nog leeg. Voeg je eerste TikTok-link toe.'}</p>`}
+function tab(l){document.body.classList.toggle('lib',l);$('#tabm').setAttribute('aria-pressed',!l);$('#tabl').setAttribute('aria-pressed',l);put('tab',l?'l':'')}
+$('#tabm').onclick=()=>tab(false);$('#tabl').onclick=()=>tab(true);$('#q').oninput=$('#sort').onchange=render;
+$('#server').value=server;$('#server').oninput=e=>{let v=e.target.value.trim().replace(/\/+(health)?\/*$/,'');if(v&&!/^https?:/.test(v))v='https://'+v;server=v;put('server',v)};
+$('#add').onclick=()=>$('#imp').showModal();$('#close').onclick=()=>$('#imp').close();
+$('#go').onclick=()=>{const urls=[...new Set(($('#links').value.match(/https?:\/\/[^\s"'<>,]*tiktok\.com[^\s"'<>,]*/g)||[]).map(u=>u.split('?')[0]))];
+const list=urls.map(url=>data.find(m=>m.url===url)||{url,a:blank(),b:blank()}).filter(failed);data.unshift(...list.filter(m=>!data.includes(m)));save();render();$('#links').value='';$('#imp').close();
+if(!list.length)$('#status').textContent='Geen nieuwe TikTok-links gevonden.';run(list)};
+$('#retry').onclick=()=>run(data.filter(m=>failed(m)&&/^https?:/.test(m.url)));
+$('#list').onclick=e=>{const c=e.target.closest('.mix');if(!c)return;if(e.target.closest('.mk')){const m=data[c.dataset.i];m.mark=!m.mark;save();render();return}const t=e.target.closest('.t');
+if(e.target.closest('.e')){cur=data[c.dataset.i];for(const k of['a','b']){F[k+'t'].value=cur[k].t;F[k+'a'].value=cur[k].a;F[k+'b'].value=cur[k].bpm}$('#ed').showModal()}else if(t&&t.dataset.q){$('#q').value=t.dataset.q;render()}};
+F.onsubmit=e=>{const v=e.submitter.value;if(v==='save'){for(const k of['a','b'])cur[k]={img:cur[k].t===F[k+'t'].value.trim()?cur[k].img:'',t:F[k+'t'].value.trim(),a:F[k+'a'].value.trim(),bpm:parseInt(F[k+'b'].value)||''};cur.err=''}
+if(v==='del')data.splice(data.indexOf(cur),1);save();setTimeout(render)};
+$('#exp').onclick=()=>{const f=new File([JSON.stringify(data)],'mixmap-kopie.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+$('#file').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text()).filter(m=>m.url&&m.a&&m.b&&!data.some(x=>x.url===m.url));data.push(...n);save();render();$('#status').textContent=n.length+' teruggezet.'}catch(x){$('#status').textContent='Dit is geen Mixmap-kopie.'}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+tab(get('tab')==='l');render();run(data.filter(m=>m.pending));sync();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){run([]);sync()}});
+</script></body></html>
